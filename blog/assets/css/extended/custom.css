@@ -442,3 +442,19 @@ h1, h2, h3, h4, h5, h6,
 .aut-header text {
     font-family: var(--font-cn);
 }
+
+/* Content tables: wider cell spacing and column dividers */
+.post-content table:not(.highlighttable):not(.lntable) th,
+.post-content table:not(.highlighttable):not(.lntable) td {
+    padding: 10px 16px;
+    vertical-align: top;
+}
+.post-content table:not(.highlighttable):not(.lntable) th:not(:last-child),
+.post-content table:not(.highlighttable):not(.lntable) td:not(:last-child) {
+    border-inline-end: 1px solid var(--border);
+}
+.post-content table:not(.highlighttable):not(.lntable) th:first-child,
+.post-content table:not(.highlighttable):not(.lntable) td:first-child {
+    padding-inline-start: 4px;
+    white-space: nowrap;
+}
