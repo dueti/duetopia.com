@@ -458,3 +458,30 @@ h1, h2, h3, h4, h5, h6,
     padding-inline-start: 4px;
     /* No white-space: nowrap here: a long first column then pushes the rest of the table off the page. */
 }
+/* The theme sets word-break: keep-all on tables, so Chinese text only breaks at
+   punctuation and tables overflow on phones. Let it wrap anywhere instead. */
+.post-content table:not(.highlighttable):not(.lntable) {
+    word-break: normal;
+    overflow-wrap: break-word;
+}
+@media (max-width: 600px) {
+    .post-content table:not(.highlighttable):not(.lntable) th,
+    .post-content table:not(.highlighttable):not(.lntable) td {
+        padding: 8px 8px;
+        min-width: 0;
+    }
+    /* The theme makes tables display: block, which ignores column widths. */
+    .post-content table:not(.highlighttable):not(.lntable) {
+        display: table;
+        table-layout: fixed;
+    }
+    .post-content table:not(.highlighttable):not(.lntable) th:first-child,
+    .post-content table:not(.highlighttable):not(.lntable) td:first-child {
+        width: 4.5em;
+    }
+    /* Two-column tables: keep the first column from being squeezed into a sliver. */
+    .post-content table:not(.highlighttable):not(.lntable) th:first-child:nth-last-child(2),
+    .post-content table:not(.highlighttable):not(.lntable) td:first-child:nth-last-child(2) {
+        width: 40%;
+    }
+}
