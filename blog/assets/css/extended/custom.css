@@ -31,7 +31,7 @@
 
     --font-cn: 'TsangerJinKai02', -apple-system, BlinkMacSystemFont,
                "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
-    --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+    --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace; /* 不再从 Google Fonts 加载，国内会卡 */
 
     color-scheme: light;
 }
